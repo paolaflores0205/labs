@@ -1,0 +1,197 @@
+section.counter-up {
+    color: #000;
+    padding-bottom: 50px;
+}
+
+section.counter-up.dark-mode {
+    color: #fff;
+}
+
+section.counter-up .section-heading {
+    text-align: center;
+}
+
+section.counter-up .section-heading h2 span {
+    display: block;
+}
+
+section.counter-up .section-heading p {
+    font-size: 22px;
+    line-height: 36px;
+}
+
+.counter-up-wrapper {
+    margin-top: 95px;
+}
+.counter-up-wrapper.count-clm {
+    margin-top: 40px;
+}
+.counter-up-wrapper .count-item {
+    text-align: center;
+    border-right: 1.5px solid #000;
+    margin-left: -30px;
+}
+
+.counter-up-wrapper .col-md-3:last-of-type .count-item {
+    border-right: 0;
+}
+
+.counter-up-wrapper .count-item .count-value {
+    color: #FF3400;
+    font-weight: 700;
+    font-size: 80px;
+    display: block;
+    margin: 0;
+}
+
+.counter-up-wrapper .count-item .count-info {
+    font-size: 44px;
+    display: block;
+}
+
+/* Custom column */
+.count-four-clm .single-count {
+    width: 25%;
+}
+
+.count-five-clm .single-count {
+    width: 20%;
+}
+
+.count-six-clm .single-count {
+    width: 16.6%;
+}
+
+.count-three-clm .single-count {
+    width: 33.33%;
+}
+
+.count-two-clm .single-count {
+    width: 50%;
+}
+
+.count-one-clm .single-count {
+    width: 100%;
+}
+
+.counter-up-wrapper .single-count:last-of-type .count-item {
+    border-right: 0;
+}
+
+.counter-up-wrapper.count-clm .count-item {
+    margin-left: 0;
+    padding: 0 10px;
+}
+
+.counter-up-wrapper.count-five-clm .count-item .count-value,
+.counter-up-wrapper.count-six-clm .count-item .count-value {
+    font-size: 56px;
+}
+
+.counter-up-wrapper.count-five-clm .count-item .count-info,
+.counter-up-wrapper.count-six-clm .count-item .count-info {
+    font-size: 26px;
+}
+
+.count-symbol {
+    margin-left: -10px;
+}
+
+@media (max-width: 1199.98px) {
+
+    .counter-up-wrapper.count-five-clm .count-item .count-value,
+    .counter-up-wrapper.count-six-clm .count-item .count-value {
+        font-size: 36px;
+    }
+
+    .counter-up-wrapper.count-five-clm .count-item .count-info,
+    .counter-up-wrapper.count-six-clm .count-item .count-info {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .counter-up-wrapper .count-item .count-value {
+        font-size: 64px;
+    }
+
+    .counter-up-wrapper .count-item .count-info {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    section.counter-up {
+        padding-bottom: 60px;
+    }
+
+    .counter-up-wrapper {
+        margin-top: 25px;
+    }
+    .counter-up-wrapper.count-clm {
+        margin-top: 25px;
+    }
+    .counter-up-wrapper .count-item .count-value {
+        font-size: 46px;
+    }
+
+    .counter-up-wrapper .count-item .count-info {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .counter-up-wrapper .count-item {
+        margin-left: 0;
+        border-right: 0;
+        border-bottom: none;
+    }
+
+    section.counter-up .section-heading p {
+        font-size: 18px;
+    }
+
+    /* custom column style */
+    .counter-up-wrapper .single-count {
+        width: 50%;
+    }
+
+    .counter-up-wrapper.count-clm {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    section.counter-up .section-heading p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .counter-up-wrapper .col-md-3 {
+        width: 50%;
+    }
+
+    .counter-up-wrapper .count-item .count-value {
+        font-size: 38px;
+    }
+
+    .counter-up-wrapper .count-item .count-info {
+        font-size: 18px;
+    }
+
+    /* custom column style */
+    .counter-up-wrapper.count-five-clm .count-item .count-value,
+    .counter-up-wrapper.count-six-clm .count-item .count-value {
+        font-size: 38px;
+    }
+
+    .counter-up-wrapper.count-five-clm .count-item .count-info,
+    .counter-up-wrapper.count-six-clm .count-item .count-info {
+        font-size: 18px;
+    }
+}

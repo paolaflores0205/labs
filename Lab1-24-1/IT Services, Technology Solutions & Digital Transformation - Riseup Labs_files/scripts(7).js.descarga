@@ -1,0 +1,32 @@
+jQuery(document).ready(function ($) {
+	 $('.center-slider .slider-wrapper').slick({
+	   centerMode: true,
+	   centerPadding: '0px',
+	   slidesToShow: 3,
+	  	autoplay: true,
+	  	autoplaySpeed: 3000,
+	   arrows: true,
+	    prevArrow: $('.left-arrow'),
+	    nextArrow: $('.right-arrow'),
+	   responsive: [
+	     {
+	       breakpoint: 1299,
+	       settings: {
+	         arrows: false,
+	         centerMode: false,
+	         centerPadding: '0px',
+	         slidesToShow: 2
+	       }
+	     },
+	     {
+	       breakpoint: 992,
+	       settings: {
+	         arrows: false,
+	         centerMode: true,
+	         centerPadding: '0px',
+	         slidesToShow: 1
+	       }
+	     }
+	   ]
+	 });
+});

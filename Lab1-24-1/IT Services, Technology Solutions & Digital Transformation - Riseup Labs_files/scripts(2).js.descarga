@@ -1,0 +1,6 @@
+jQuery(document).ready(function ($) {
+	$('.counter').countUp({
+		'time': 1000,
+		'delay': 5
+	});
+});

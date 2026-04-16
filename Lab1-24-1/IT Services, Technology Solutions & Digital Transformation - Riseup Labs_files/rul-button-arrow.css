@@ -1,0 +1,74 @@
+/* Layout to place arrow right to text */
+.elementor-rul-btn{
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 14px;
+}
+
+/* Arrow capsule styling */
+.rul-button .btn-arrow,
+.custom-btn .btn-arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+    width: 30px;
+    height: 30px;
+	border-radius: 9999px;
+	background: var(--arrow-bg, #fff);
+	color: var(--arrow-stroke, #111); /* controls SVG stroke via currentColor */
+	box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+	flex: 0 0 auto;
+    margin-right: -17px;
+	transition: transform 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.rul-button .btn-arrow__svg ,
+.custom-btn .btn-arrow__svg { 
+	display: block; 
+	transition: transform 200ms ease, opacity 200ms ease, stroke 200ms ease;
+}
+
+/* Hover: subtly emphasize chevron */
+.rul-button:hover .btn-arrow,
+.custom-btn:hover .btn-arrow {
+	color: var(--btn-hover-bg, #333);
+	transform: translateX(4px);
+	box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+
+.rul-button:hover .btn-arrow__svg,
+.custom-btn:hover .btn-arrow__svg {
+	transform: translateX(1px);
+	opacity: 0.95;
+}
+
+/* Light variant */
+.rul-button.button-white .btn-arrow {
+	background: #fff;
+	color: #111;
+}
+
+/* Custom variant keeps white pill for contrast */
+.rul-button.custom-btn .btn-arrow {
+	background: #fff;
+	color: #111;
+}
+
+/* 576 */
+
+@media (max-width: 576px) {
+	.rul-button .btn-arrow, .custom-btn .btn-arrow {
+		width: 26px;
+		height: 26px;
+}
+.rul-button .btn-arrow, .custom-btn .btn-arrow {
+		margin-right: 0px;
+}
+
+}
+
+/* Responsive tweaks */
+/* @media (max-width: 480px) {
+	.rul-button { gap: 10px; }
+	.rul-button .btn-arrow { width: 32px; height: 32px; }
+} */

@@ -1,0 +1,156 @@
+(function($) {
+    $(function() {
+
+        /**
+         * Multiple input field can be instatinated by querySelectorAll
+         */
+        var allInput = document.querySelectorAll(".rul-phone-number");
+        var inst = [];
+        for (i = 0; i < allInput.length; i++) {
+            let singleInput = allInput[i];
+            inst[i] = intlTelInput(singleInput, {
+
+                // any initialisation options go here
+                initialCountry: "auto",
+                separateDialCode: true,
+                geoIpLookup: function(callback) {
+                    $.ajax({
+                        type: 'post',
+                        dataType : 'json',
+                        url: rul_cf_params.rul_ajax_url,
+                        data: {
+                            action: 'rul_get_country_code_action',
+                        },
+                        success(response){
+                            if(response.status == 200) {
+                                ajax_success = true;
+                                callback(response.country_code);
+                            }
+                            else {
+                                callback('us');
+                            }
+                        }
+                    });
+
+                    // // Hide conditionally element by Country detector
+                    // if (rul_cf_params.country_code == 'bd') {
+                    //     $('.form-more-action').css({
+                    //         'display' : 'none'
+                    //     });                        
+                    // } else {
+                    //     $('.contact-form-section .wpcf7-submit').val('Submit & Schedule a Meeting');
+                    // }
+                    
+
+                },
+                utilsScript: rul_cf_params.utils_js,
+            });
+
+        }
+
+        /**
+         * Event fire (countrychange) when scripts successfully loaded except country placeholder
+         */
+        $(".rul-phone-number").each(function(i){
+            let country_input_filed =  $(this);
+            allInput[i].addEventListener("countrychange", function() {
+                let country_api = inst[i].getSelectedCountryData(),
+                    full_number = inst[i].getNumber();
+                country_input_filed.closest('form').find('.rul-cf-country-name').val(country_api.name);
+                country_input_filed.closest('form').find('.rul-cf-full-number').val(full_number);
+                country_input_filed.closest('form').find('.rul-cf-country-dail-code').val("+" + country_api.dialCode);
+                // if (country_api.iso2 == 'bd' ) {
+                //     $('.form-more-action').css({
+                //         'display' : 'none'
+                //     });
+                //     $('.contact-form-section .wpcf7-submit').val('Submit');
+                // } else {
+                //     $('.form-more-action').css({
+                //         'display' : 'block'
+                //     });
+                //     $('.contact-form-section .wpcf7-submit').val('Submit & Schedule a Meeting');              
+                // }
+            });
+            //update full number when type number in country code field
+            $(this).on("input", function(){
+               let full_number =  inst[i].getNumber();
+                country_input_filed.closest('form').find('.rul-cf-full-number').val(full_number);
+            });
+
+        });
+
+        /**
+         * Disable all character except Digits - 1 to 9
+         */
+        $(".rul-phone-number").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                return false;
+            }
+        });
+
+        /**
+         * Contact form submitted url get and set in hidden field
+         */
+        // let cf_submitted_from  = window.location.href;  	 
+        // $('.rul-cf-submitted-form').attr("value", cf_submitted_from) ;
+        
+
+        /**
+         * Google event fire when contact form has been submitted done
+         * When cf7 mail sent, some actoin will be happened for showing mail sent status
+         */
+        document.addEventListener( 'wpcf7mailsent', function( event ) {
+            if ( '339' == event.detail.contactFormId ||  '1772' == event.detail.contactFormId ) {
+
+                //Success message scrolled top when form is submitted
+                let form = $('#'+ event.detail.unitTag),
+                    parentClass = $(form).closest('.contact-form-section'),
+                    formToTop = $(parentClass).offset().top;
+
+                if (parentClass.hasClass("popup-form")) {
+                    $(parentClass).animate({scrollTop:0}, '3000');
+                } else {
+                    $('html, body').animate({scrollTop:formToTop+20}, '3000');
+                }
+                
+                //class removed from Form or Form Elements DOM
+                $('.popup-form .wpcf7-form').removeClass('init');
+                $('.popup-form .cf-trigger-select-option').removeClass('clicked');   
+                $('.popup-form .invisible-fields').removeClass('btn-clicked');
+            }
+        }, false );
+
+
+        /**
+         * Prevent multiple cf submit request until first request complete
+         */
+        var disableSubmit = false;
+
+        const cfFormsSelector = document.querySelectorAll('.wpcf7');
+
+        const cfForms = $('.wpcf7');
+
+        cfForms.each(function (i) {
+            let form = cfFormsSelector[i];
+            let submitButton = $(form).find('input.wpcf7-submit[type = "submit"]');
+
+            $(submitButton).on('click', function () {
+                if (disableSubmit == true) {
+                    return false;
+                }
+                disableSubmit = true;
+                return true;
+            });
+
+            form.addEventListener('wpcf7submit', function (event) {
+                disableSubmit = false;
+            }, false); 
+
+        });
+
+
+
+    });
+})(jQuery);
+

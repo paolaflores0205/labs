@@ -1,0 +1,143 @@
+.popup-form.contact-form-section {
+    position: fixed;
+    width: calc(100% + 15px);
+    z-index: 99999999;
+    top: 0%;
+    overflow: hidden;
+    height: 100%;
+    background: transparent;
+    padding: 37px 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.popup-form-show .popup-form.contact-form-section:not(.downloadable-form-section) {
+    opacity: 1;
+    background: rgba(0, 0, 0, .6);
+    visibility: visible;
+}
+
+.popup-form-inner {
+    background: #fff;
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    padding: 15px 22px 0 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-transform: translateX(-15px);
+    -ms-transform: translateX(-15px);
+    transform: translateX(-15px);
+    border-radius: 8px;
+}
+
+.close-popup-form {
+    position: absolute;
+    right: 11px;
+    top: -6px;
+    font-size: 71px;
+    line-height: 1;
+    color: #E94914;
+    cursor: pointer;
+    display: block;
+    z-index: 99999;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+.popup-form-title {
+    padding-right: 40px;
+    display: block;
+}
+.slick-dots li.slick-active:after {
+        left: 0;
+}
+.popup-form .contact-form>div[role="form"] {
+    margin-top: 35px;
+    box-shadow: 0 0 17px rgb(0 0 0 / 16%);
+    padding: 25px;
+}
+@media (max-width: 991.98px) {
+    .popup-form.contact-form-section {
+        width: 100%;
+    }
+
+    .popup-form-inner {
+        -webkit-transform: translateX(0);
+        -ms-transform: translateX(0);
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .contact-form-section .content-clm {
+        display: none !important;
+    }
+
+    .popup-form-inner {
+        padding: 15px 0 0 0px;
+    }
+    .popup-form .contact-form>div[role="form"] {
+        box-shadow: none;
+        padding: 0;
+        margin-top: 16px;
+    }
+    .popup-form.contact-form-section .content-clm {
+        padding: 0 50px;
+    }
+    .close-popup-form {
+        right: 0px;
+        top: -18px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .popup-form.contact-form-section {
+        padding: 20px;
+    }
+    .close-popup-form {
+        right: -6px;
+        top: -15px;
+        font-size: 63px;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .popup-form.contact-form-section .content-clm {
+        padding: 0px 25px;
+    }
+
+    .contact-form-section .client-logo-title {
+        margin-top: 0px;
+    }
+}
+
+@media (min-width: 768px) {
+    .popup-form.contact-form-section .contact-testimonial {
+        margin-left: 0;
+    }
+}
+
+.rul-form-privacy-policy {
+    font-size: 14px;
+    font-style: italic;
+    color: #929292;
+}
+
+.rul-form-privacy-policy a,
+.rul-form-privacy-policy a:hover {
+    text-decoration: none !important;
+}
+
+.rul-form-privacy-policy a svg {
+    margin-bottom: 2px;
+    color: #000;
+}

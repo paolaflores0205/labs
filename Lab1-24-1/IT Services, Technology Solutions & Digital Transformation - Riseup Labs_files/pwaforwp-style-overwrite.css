@@ -1,0 +1,26 @@
+/*
+Plugin Dir : pwa-for-wp
+*/
+.pwaforwp-footer-prompt {
+    padding: 10px 15px;
+    text-align: left;
+    min-height: initial;
+}
+
+#pwaforwp-add-to-home-click h3 {
+    font-size: 14px;
+    display: inline-block;
+    padding-right: 18px;
+    text-transform: inherit;
+}
+
+.pwaforwp-btn {
+    font-size: 14px;
+    margin: 0;
+}
+
+.pwaforwp-footer-prompt .pwaforwp-prompt-close:after {
+    right: 5px;
+    top: 15px;
+    color: rgb(255, 52, 0);
+}

@@ -1,0 +1,5 @@
+jQuery(document).ready(function ($) {
+    $('.single-faq .faq-title').click( function(e) {
+        $('.collapse').collapse('hide');
+    });
+});

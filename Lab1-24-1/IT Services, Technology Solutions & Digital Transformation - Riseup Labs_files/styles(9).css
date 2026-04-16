@@ -1,0 +1,92 @@
+.video-slider-section {
+    padding-bottom: 80px;
+}
+.video-slider {
+    overflow: hidden;
+}
+.video-slider ul li {
+    position: relative;
+}
+.video-slider ul li a {
+    position: relative;
+    display: inline-block;
+}
+.video-slider ul li a:before {
+    position: absolute;
+    content: "";
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translate(-50% , -50% );
+        -ms-transform: translate(-50% , -50% );
+            transform: translate(-50% , -50% );
+    width: 122px;
+    height: 122px;
+    background-image: url(../img/video-play-btn.png);
+    cursor: pointer;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+
+}
+.lightcase-icon-close {
+    display: none !important;
+}
+.lightcase-icon-close.show {
+    display: block !important;
+    position: absolute;
+    right: -26px;
+    top: -20px;
+}
+@media (min-width: 992px){
+    html[data-lc-type=video] .lightcase-contentInner ,
+    html[data-lc-type=video] .lightcase-contentInner  video
+    {
+        width: 700px !important;
+        height: 400px !important;
+        max-width: 800px !important;
+        max-height: 400px !important;   
+    }
+}
+@media (max-width: 991.98px){
+    .video-slider {
+        width: 90%;
+        margin: 0 auto;
+    }
+    .video-slider ul li {
+      max-width: 80%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .video-slider ul li img {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+}
+@media (max-width: 575.98px){
+    .video-slider ul li a:before {
+        -webkit-transform: translate(-50% , -50% ) scale(.7);
+            -ms-transform: translate(-50% , -50% ) scale(.7);
+                transform: translate(-50% , -50% ) scale(.7);
+    }
+}
+@media (max-width: 575.98px) {
+    .video-slider ul li a:before {
+        width: 80px;
+        height: 80px;
+        background-size: 100%;
+        background-repeat: no-repeat;
+    }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+     /* IE10+ CSS styles go here */
+     .video-slider ul li a::before {
+        left: 41%;
+        top: 32%;
+     }
+}
+/* Temp styles : remove data bank conflict with block option 
+* will be removed when content from block content from block editor
+*/
+.video-slider-section .section-heading h2:nth-child(2){
+    display: none;
+}

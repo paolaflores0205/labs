@@ -1,0 +1,58 @@
+#cliSettingsPopup {
+	display: none !important;
+}
+#cookie-law-info-bar {
+	width: 100%;
+	background: #000 !important;
+	color: #fff !important;
+	text-align: center;
+	z-index: 99991;
+}
+.cli-bar-container {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	    -ms-flex-pack: center;
+	        justify-content: center;
+    padding: 20px;
+    padding-left: 0;
+}
+.cli-bar-message {
+	font-size: 15px;
+    letter-spacing: .05px;
+    line-height: 33px;
+}
+.cli-bar-message a {
+	margin: 0 8px;
+	color: #fff;
+	text-decoration: none;
+	display: inline-block;
+	color: #E94914;
+}
+.cli-bar-message a:hover {
+	color: #E94914;
+}
+#cookie_action_close_header {
+	font-size: 16px;
+    font-weight: 700;
+    padding: 5px 33px;
+    border-radius: 3px;
+	text-decoration: none;
+	margin-left: 10px;
+}
+@media (max-width: 1199.98px) {
+	.cli-bar-container {
+		display: block;
+	}  
+}
+@media (max-width: 575.98px) {
+	.cli-bar-message {
+		font-size: 14px;
+		line-height: 22px;
+		margin-bottom: 10px;
+	}
+	.cli-bar-container {
+		padding: 15px;
+	}
+}

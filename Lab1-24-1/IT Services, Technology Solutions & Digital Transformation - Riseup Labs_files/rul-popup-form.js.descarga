@@ -1,0 +1,162 @@
+jQuery(document).ready(function ($) {
+   /**
+   * Button class
+   * checking 'demo' keyword in button class
+   */
+    $('.fasc-button:not(.game-link-clipboard)').on('click',function(e){
+        let data_class = $(this).attr('data-class');
+
+        if (data_class.includes('popup-form') == true) {
+          e.preventDefault();
+          $('body').addClass('popup-form-show');
+          /**
+           * Google analytics event fired when click on CTA Button
+           * action purposes is sent to data to GA universal analytics
+           * Tag created in google tag manager for sending data to GA4 ( this event is not related with tag manager's tag )
+           */
+          // gtag('event', 'rul_cta_click_trigger', {
+          //   'event_category': 'rul_cta_click_category',
+          //   'event_label': 'rul_cta_click_trigger_count',
+          //   'value': '1'
+          // });
+            
+        }
+    });
+    /**
+     * Footer CTA button
+     */
+    $('.rul-button:not(.bottom-apply-btn)').on('click',function(e){
+        let data_class = $(this).attr('data-class');
+
+        if (data_class.includes('popup-form') == true) {
+          e.preventDefault();
+          $('body').addClass('popup-form-show');
+          /**
+           * Google analytics event fired when click on CTA Button
+           * action purposes is sent to data to GA universal analytics
+           * Tag created in google tag manager for sending data to GA4 ( this event is not related with tag manager's tag )
+           */
+          // gtag('event', 'rul_cta_click_trigger', {
+          //   'event_category': 'rul_cta_click_category',
+          //   'event_label': 'rul_cta_click_trigger_count',
+          //   'value': '1'
+          // });
+            
+        }
+    });
+
+    $('.custom-btn:not(.bottom-apply-btn)').on('click',function(e){
+      let data_class = $(this).attr('data-class');
+
+      if (data_class.includes('popup-form') == true) {
+        e.preventDefault();
+        $('body').addClass('popup-form-show');
+      }
+  });
+    /**
+     * Custom buttons
+     * Multimedia content block
+     * Article Part : class Name : 
+     */
+    $('.quote-btn, .article-popup-form, .article-popup-form > a, .menu-button, .plain-text-pupup-button').on('click',function(e){
+        e.preventDefault();
+        $('body').addClass('popup-form-show');
+        /**
+         * Google analytics event fired when click on CTA Button
+         * action purposes is sent to data to GA universal analytics
+         * Tag created in google tag manager for sending data to GA4 ( this event is not related with tag manager's tag )
+         */
+        // gtag('event', 'rul_cta_click_trigger', {
+        //     'event_category': 'rul_cta_click_category',
+        //     'event_label': 'rul_cta_click_trigger_count',
+        //     'value': '1'
+        // });
+    });
+    /**
+     * Form Close action
+     */
+    $('.close-popup-form').on('click',function(e){
+		  $('body').removeClass('popup-form-show');
+
+      //popup form reset
+      if ($('.popup-form .wpcf7-form').hasClass('sent')) {
+        $('.popup-form .wpcf7-form .cf-reset-button').trigger('click');
+      }
+
+      /**
+       * CF7 form success message hide and form filed will be visiable
+       * Form status class modified
+       */
+      setTimeout(function() { 
+        $('.popup-form .wpcf7-form').removeClass('sent');
+        $('.popup-form .wpcf7-form').addClass('init');
+        //$('.popup-form .cf-trigger-select-option').removeClass('clicked');
+      }, 500);
+
+    });
+
+    // $(".popup-form").on('click', function () { 
+    //   // do action
+    // }).children().on('click', function (e) {
+    //   e.stopPropagation();
+    // });
+
+    /**
+     * Close popup form when click on outsite of popup form
+     */
+    $('section.popup-form').on('click', function(e) {
+      var pop_container = $(".popup-form-inner");
+
+      // if the target of the click isn't the pop_container nor a descendant of the pop_container
+      if (!pop_container.is(e.target) && pop_container.has(e.target).length === 0) {
+          $('body').removeClass('popup-form-show');
+
+        //popup form reset
+        if ($('.popup-form .wpcf7-form').hasClass('sent')) {
+          $('.popup-form .wpcf7-form .cf-reset-button').trigger('click');
+        }
+
+        /**
+         * CF7 form success message hide and form filed will be visiable
+         * Form status class modified
+         */
+        setTimeout(function() { 
+          $('.popup-form .wpcf7-form').removeClass('sent');
+          $('.popup-form .wpcf7-form').addClass('init');
+        }, 500);
+      }
+    });
+
+
+
+
+    /**
+     * Contact for Dropdown option change when click on custom button
+     * Dropdown options are display hidden
+     */
+    $('.cf-trigger-select-option').on('click', function(e){
+        $(this).closest('.wpcf7-form').find('.cf-trigger-select-option').removeClass("clicked");
+        $(this).addClass("clicked");        
+        $(this).closest('.wpcf7-form').find(".requirements-dropdown").val($(this).text());
+        $(this).closest('.wpcf7-form').find('.requirements-dropdown').trigger('change');
+        $(this).closest('.wpcf7-form').find('.invisible-fields').addClass('btn-clicked');
+
+    });
+
+    /**
+     * When CF7 submit button clicked
+     */
+    $('.wpcf7-form').on('submit', function(){
+      $('.wpcf7-form').addClass('submit-click');
+    });
+    
+    /**
+     * Global CF7 form link open in new tab
+     */
+    $('.cf-single-button.open-url').on('click', function(){
+      let url = $(this).find('a').attr('href');
+      window.open(url, '_blank');
+    });
+
+
+});

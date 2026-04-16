@@ -1,0 +1,55 @@
+.rul-services-solutions .center {
+    text-align: center;
+}
+.rul-services-solutions .section-heading span.h3 {
+    padding-top: 50px;
+    display: block;
+}
+.rul-services-solutions-items {
+    padding-bottom: 70px;
+    padding-top: 20px;
+}
+.rul-services-solutions-item {
+    background-color: #f6f9fc;
+    border-radius: 0.1875rem;
+    -webkit-box-shadow: 0 1px 5px 0 #b6c7d6;
+            box-shadow: 0 1px 5px 0 #b6c7d6;
+    font-size: 1em;
+    font-weight: 700;
+    position: relative;
+    border-left: 5px solid #ffbc4b;
+    margin: 12px 2px;
+}
+.rul-services-solutions-item:hover {
+    cursor: pointer;
+    -webkit-box-shadow: 0 10px 25px -5px #b6c7d6;
+            box-shadow: 0 10px 25px -5px #b6c7d6;
+    -webkit-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+    transition: 0.3s ease-in-out;
+    text-decoration: none;
+}
+.rul-services-solutions-item span {
+    padding: 17px 29px 17px 15px;
+    display: block;
+    position: relative;
+}
+.rul-services-solutions-item span::after {
+    content: '\f054';
+    position: absolute;
+    font-family: FontAwesome;
+    right: 8px;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+    font-size: 15px;
+    color: #E94914;
+}
+.rul-services-solutions-item a {
+    color: inherit;
+    text-decoration: none;
+}
+.rul-services-solutions-item a:hover {
+    text-decoration: none;
+}

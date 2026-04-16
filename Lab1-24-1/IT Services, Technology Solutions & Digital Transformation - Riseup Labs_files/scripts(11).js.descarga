@@ -1,0 +1,25 @@
+jQuery(document).ready(function ($) {
+    var swiper = new Swiper(".slider-full-width", {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    freeMode: true,
+    watchOverflow: false,
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+    // Responsive breakpoints
+    breakpoints: {
+        // when window width is >= 480px
+        992: {
+        slidesPerView: 2,
+        spaceBetween: 20
+        },
+        // when window width is >= 640px
+        1200: {
+        slidesPerView: 3,
+        spaceBetween: 30
+        }
+    }
+    });
+});

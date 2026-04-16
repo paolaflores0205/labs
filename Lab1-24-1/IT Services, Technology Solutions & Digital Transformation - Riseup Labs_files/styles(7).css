@@ -1,0 +1,197 @@
+@media (min-width: 1200px) {
+
+    .awards-slide-section .slide-wrapper {
+        position: relative;
+        z-index: 2;
+        margin-left: -233px;
+    }
+
+}
+
+@media (min-width: 1500px) {
+    .awards-slide-section .slick-slider {
+        overflow: hidden;
+        max-width: 1488px;
+    }
+}
+
+.awards-slide-section {
+    padding: 65px 0 100px;
+    overflow: hidden;
+    position: relative;
+} 
+
+.awards-slide-section .slide-wrapper {
+    overflow: hidden;
+}
+.awards-slide-section .slide-wrapper h2 {
+    font-size: 70px;  
+}
+.awards-slides {
+    margin-top: 40px;
+}
+.awards-slide-section .slide-wrapper h2 span {
+    color: #E94914;
+}
+.awards-slide-section .slide-nav i {
+    font-size: 36px;
+    margin-top: 0px;
+    cursor: pointer;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+}
+.awards-slide-section .slide-nav i:hover {
+    color: #E94914;
+}
+.awards-slide-section .slide-nav i.fa-long-arrow-left {
+    margin-right: 0;
+}
+.awards-slide-section .slide-nav i.fa-long-arrow-right {
+    margin-left: 20px;
+}
+.awards-slide-section .slick-slider {
+    overflow: hidden;
+}
+.awards-slides .slick-slide {
+    margin-left:  30px;
+    outline: 0;
+    cursor: -webkit-grab;
+    cursor: grab;
+    padding: 5px 4px 12px 4px;
+}
+
+/* .awards-slides .slick-slide.odd {
+    margin-top: 85px;
+}  */
+
+.awards-slide-section .slide-nav {
+    position: absolute;
+    bottom: -80px;
+    right: 352px;
+}
+
+.award-box {
+    background-color: #fff;
+    height: 470px;
+    width: 470px;
+    position: relative;
+    -webkit-box-shadow: 0 3px 6px rgba(0,0,0,.16);
+            box-shadow: 0 3px 6px rgba(0,0,0,.16);
+    padding: 10px 12px;
+    text-align: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+}
+.award-box .award-sponsor {
+    position: absolute;
+    top: 5px;
+    left: 15px;
+}
+.award-box .trophy img {
+    margin: 0 auto;
+}
+.award-box .award-info .title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #E94914;
+    margin: 0;
+    text-transform: uppercase;
+}
+.award-box .award-info .name {
+    font-size: 22px;
+    color: #000;
+    font-weight: 700;
+}
+.award-box .award-info .category,
+.award-box .award-info .award-product
+{
+    font-size: 18px;
+    color: #000;
+    margin-bottom: 10px;
+}
+.award-box .award-info .category span,
+.award-box .award-info .award-product span
+{
+    font-weight: 700;
+}
+
+@media (max-width: 1199.98px) {
+    .awards-slide-section {
+        padding: 100px 0 120px;
+    }
+    .awards-slide-section {
+        padding: 60px 0;
+    }
+    .awards-slide-section .slide-wrapper h2 {
+        font-size: 52px;
+    }
+    .awards-slides {
+        margin-top: 45px;
+    }
+    .award-box {
+        min-height: 422px;
+        width: 337px;
+        display: block;
+    }
+    .award-box .award-sponsor {
+        position: initial;
+    }
+    .awards-slides .slick-slide.odd {
+        margin-top: 0;
+    }
+    .award-box .award-info .title {
+        font-size: 19px;
+    }
+    .award-box .award-info .name {
+        font-size: 16px;
+    }
+    .award-box .award-info .category, .award-box .award-info .award-product {
+        font-size: 15px;
+        color: #000;
+        margin-bottom: 10px;
+    }
+    .awards-slide-section .slide-nav {
+        bottom: -25px;
+    }
+}
+@media (max-width: 767.98px) {
+    .awards-slide-section .slide-wrapper h2 {
+        font-size: 40px;
+    }
+    .award-box {
+        width: initial;
+    }
+}
+
+@media (max-width: 575.98px) { 
+    .awards-slide-section .slide-nav {
+        right: 50%;
+        -webkit-transform: translateX(50%);
+            -ms-transform: translateX(50%);
+            -o-transform: translateX(50%);
+            -moz-transform: translateX(50%);
+                transform: translateX(50%);
+    }
+    .award-box {
+        width: inherit;
+        height: inherit;
+    }
+    .awards-slides .slick-slide {
+        margin-left:  15px;
+        margin-right:  15px;
+    } 
+    .awards-slide-section .slide-wrapper h2 {
+        font-size: 42px;
+    }
+    .awards-slides {
+        margin-top: 35px;
+    }
+}

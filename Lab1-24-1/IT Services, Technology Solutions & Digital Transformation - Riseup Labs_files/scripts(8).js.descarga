@@ -1,0 +1,319 @@
+(function($){
+	'use strict';
+	$(document).ready(function(){
+	/*==================================================
+	global js for rul theme
+	=====================================================*/
+
+
+		/*==================================================
+		Header & Footer Scripts - v2
+		=====================================================*/	
+
+		/**
+		 * @desc :- Mobile footer accordian
+		 */	
+		function slideToggleItem(clickedItem, targetedItem, slideUpItem, callback) {
+			$(clickedItem).on("click", function (e) {
+
+				// check mobile click case
+				let isDropDownToggle = $(e.target).closest(".dropdown-toggle").length;
+				let isDropDownTitle = $(e.target).closest("a.title").length;
+				let isNavTxt = $(e.target).closest(".nav-title").length;
+				if (isNavTxt && $(window).width() <= 991) return;
+
+				// check isTablet and isLandscape
+				const userAgent = navigator.userAgent.toLowerCase();
+				const isTablet = /(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(userAgent);
+				const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+				if (!isTablet && $(window).width() >= 991 && !isDropDownToggle) return;
+				if (isTablet && isLandscape) {
+					let isNavTxt = $(e.target).closest(".nav-title").length;
+					if (isNavTxt) return (window.location.href = $(this).attr("href"));
+
+					const isExpand = $(e.target).closest(".btn-expand").length;
+					if (isExpand) {
+						$(".dropdown-menu").not($(this).siblings(".dropdown-menu")).removeClass("show");
+						$(this).siblings(".dropdown-menu").toggleClass("show");
+					}
+
+					return e.preventDefault();
+				}
+
+
+				if ($(window).width() <= 991) {
+					if ((isDropDownToggle || isDropDownTitle) && !isNavTxt) e.preventDefault();
+					// slide up all other items
+					$(slideUpItem).not($(this).siblings(targetedItem)).slideUp();
+					// Toggle the visibility of the targeted item
+					$(this).siblings(targetedItem).slideToggle();
+					// remove the 'active' class to the other item
+					$(clickedItem).not($(this)).removeClass("active");
+					// Toggle the 'active' class to the clicked item
+					$(this).toggleClass("active");
+					// run callback
+					if (callback && typeof callback === "function") {
+						callback();
+					}
+				}
+			});
+		}
+		slideToggleItem(".rul-footer .grid-col h5", "ul", ".rul-footer .grid-col ul");
+
+
+		/**
+		 * @desc :- Mega menu Functionalities
+		 */
+		function mobileNavToggle() {
+			if ($(window).width() <= 991) {
+				$(".rul-header .dropdown-toggle").on("click", function (e) {
+					e.preventDefault();
+					let isNavTxt = $(e.target).closest(".nav-title").length;
+					if (isNavTxt) window.location.href = $(this).attr("href");
+				});
+			}
+
+			// main parent dropdown
+			slideToggleItem(".rul-header .dropdown .dropdown-toggle", ".dropdown-menu", ".rul-header .dropdown .dropdown-menu", () => {
+				$(".rul-header .grid-col .title").removeClass("active");
+				$(".rul-header .grid-col .title").siblings(".links-parent").slideUp();
+			});
+
+			// children dropdown
+			slideToggleItem(".rul-header .grid-col .title", "ul", ".rul-header .grid-col ul");
+		}
+
+		mobileNavToggle();
+
+		/**
+		 * @desc :- Navbar Toggler click, all dropdown item closed
+		 */
+		$(".rul-header nav .navbar-toggler").click(function () {
+			if ($(this).hasClass("collapsed")) {
+				$(".rul-header .grid-col .title").removeClass("active");
+				$(".rul-header .grid-col .title").siblings(".links-parent").hide();
+
+				$(".rul-header .dropdown .dropdown-toggle").removeClass("active");
+				$(".rul-header .dropdown .dropdown-toggle").siblings(".dropdown-menu").hide();
+			}
+		});
+
+		/**
+		 * @desc :- Sticky Nav Function
+		 */
+		function addRemoveStickyClass() {
+			const scrollY = window.scrollY;
+			if (scrollY > 200) {
+				// If yes, add a class to the header
+				$(".rul-header").addClass("stickyTop");
+			} else if (scrollY < 150) {
+				// If not, remove the class from the header
+				$(".rul-header").removeClass("stickyTop");
+			}
+		}
+		window.addEventListener("scroll", () => addRemoveStickyClass());
+		addRemoveStickyClass();
+
+		/**
+		 * @desc :- Calculate navbar height and set offset top for showcase section
+		 */
+
+		function calculateNavbarHeight(selector) {
+			const navbarHeight = $(selector).height();
+			$(selector).css("--navbar-height", `${navbarHeight}px`);
+		}
+		calculateNavbarHeight(".rul-header");
+
+		/*==================================================
+		End :: Header & Footer Scripts - v2
+		=====================================================*/	
+
+		//menu sticky on top
+		function sticky_relocate() {
+		    var window_top = $(window).scrollTop();
+			//scroll to top button
+		    if (window_top > 500 ) {
+		        $('.rul-back-to-top-btn').addClass('show');
+		    } else {
+		        $('.rul-back-to-top-btn').removeClass('show');
+
+		    }
+
+		}
+
+		//Fire scroll function
+		$(function () {
+		    $(window).scroll(sticky_relocate);
+		    sticky_relocate();
+		});
+
+		//scroll to top button
+		$('.rul-back-to-top-btn').on('click', function(e) {
+			e.preventDefault();
+			$('html, body').animate({scrollTop:0}, '300');
+		});
+
+		//scroll animation
+		// new WOW().init();
+
+
+
+		/**
+		 * Search box scripts
+		 */
+		// Search section - display block first by js
+		$('.search-section').css({
+			'display' : 'block'
+		});
+		//Search box popup 
+		$(".search-button").on('click', function(e){
+			e.preventDefault();
+			$("body").addClass("search-active");
+			$(".search-box").addClass("search-active");
+		});
+		$(".close-search").on('click', function(){
+			$("body").removeClass("search-active");
+		});
+
+		$(".search-section").on('click', function () { 
+		$('body').removeClass('search-active');
+		}).children().on('click', function (e) {
+			e.stopPropagation();
+		});
+		/**
+		 * Disable mouse right 
+		 */
+		// $("html > body:not(.logged-in)").on("contextmenu",function(e){
+		// 	return false;
+		// });
+		
+		/**
+		 * Flexbox set for image alignment top in mobile device
+		 * unyson grid class selector and class added
+		 * styles are given only for mobile device - responsive.css
+		 */
+		const matches = $('.fw-row > .fw-col-xs-12:not(.fw-col-sm-3):not(.fw-col-sm-4):nth-child(2) > .inner-page-content img').filter(function() {
+							return this.className.match(/wp-image/);
+						});
+		$.each(matches, function(i, item) {
+			let $item = $(item);
+			$($item).closest(".fw-row").addClass('rul-img-alignment-row');
+		});
+
+		/**
+		 * Page builder section padding and block section heading tag padding conflict remove
+		 * If page builder section has padding top, custom block heading tag padding will be removed
+		 */
+		$(".fw-main-row ").each(function(){
+			let styles = $(this).attr("style");
+			let find_el = $(this).find('.fw-container section:first-of-type .section-heading > h2');
+			styles && styles.split(";").forEach((e) => {
+				let style = e.split(":");
+				if ($.trim(style[0]) === 'padding-top' && $(find_el).length) {
+
+					$(find_el).css({
+						'padding-top' : '0'
+					});
+
+				}
+			});
+
+		});
+		/**
+		 * Temp script for hide content from featured-on-section block
+		 * Will be hide RUL Content block content
+		 */
+		$('section.featured-on-section').prev('.inner-page-content').css({
+			'display' : 'none'
+		});
+	});
+
+
+
+	/*==================================================
+	Header & Footer Scripts - v2
+	=====================================================*/	
+	$(function () {
+		if ($(".rul-footer").length) {
+			let btn = `<span class="btn btn-expand btn-sm position-absolute" style="top:-4px; right:0;background-color : var(--primary-black)" role="button">
+            <i class="fa fa-chevron-down" aria-hidden="true"></i>
+        </span>`;
+			$(".rul-footer .grid-col").addClass("position-relative").append(btn);
+			$(".rul-footer .grid-col").on("click", ".btn-expand", function (e) {
+				e.preventDefault();
+				if ($(window).width() >= 991) return;
+				$(".rul-footer .menu").not($(this).parent("div").find(".menu")).slideUp();
+				$(this).parent("div").find(".menu").slideToggle();
+			});
+		}
+	});
+
+	/**
+	 * description :- header initialized with initial position
+	 * created_at:- 21/05/2024 14:32:16
+	 */
+	function headerInitialize() {
+		$(".rul-header .grid-col .title").removeClass("active");
+		$(".rul-header .dropdown .dropdown-toggle").removeClass("active");
+		$(".rul-header .grid-col .title").siblings(".links-parent").show();
+		$(".rul-header .dropdown .dropdown-toggle").siblings(".dropdown-menu").show();
+		if ($(window).width() >= 991) {
+			$(".rul-header .grid-col .title").siblings(".links-parent").show();
+			$(".rul-header .dropdown .dropdown-toggle").siblings(".dropdown-menu").show();
+		} else {
+			$(".rul-header .grid-col .title").siblings(".links-parent").hide();
+			$(".rul-header .dropdown .dropdown-toggle").siblings(".dropdown-menu").hide();
+		}
+
+		const userAgent = navigator.userAgent.toLowerCase();
+		const isTablet = /(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(userAgent);
+
+		if (isTablet) {
+			if (window.matchMedia("(orientation: portrait)").matches) {
+				$(".rul-header .dropdown").removeClass("is-tablet");
+				$(".rul-header .dropdown .dropdown-toggle").siblings(".dropdown-menu").removeClass("show");
+			}
+		}
+	}
+
+	/**
+	 * description :- footerInitialize
+	 * created_at:- 21/05/2024 14:32:31
+	 */
+	function footerInitialize() {
+		if ($(window).width() >= 768) {
+			$(".rul-footer .menu").show();
+		} else {
+			$(".rul-footer .menu").hide();
+		}
+	}
+
+	/**
+	 * description :- handleDeviceTypeStyling
+	 * created_at:- 21/05/2024 14:32:38
+	 */
+	function handleDeviceTypeStyling() {
+		const userAgent = navigator.userAgent.toLowerCase();
+		const isTablet = /(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(userAgent);
+		if (isTablet) $(".rul-header .dropdown").addClass("is-tablet");
+		else $(".rul-header .dropdown").removeClass("is-tablet");
+	}
+
+	/**
+	 * description :- $(window).on("resize")
+	 * created_at:- 21/05/2024 14:32:52
+	 */
+	$(function () {
+		handleDeviceTypeStyling();
+		let resizeTimeout;
+		$(window).on("resize", function () {
+			handleDeviceTypeStyling();
+			headerInitialize();
+			footerInitialize();
+		});
+	});
+	/*==================================================
+	End :: Header & Footer Scripts - v2
+	=====================================================*/	
+
+})(jQuery);

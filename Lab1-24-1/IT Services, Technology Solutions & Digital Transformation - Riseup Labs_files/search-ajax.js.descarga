@@ -1,0 +1,100 @@
+(function($){
+    /**
+     * close icon for clear input field,
+     * load first time after page load
+     * 
+     */        
+    var input_value_predefined = $('.search_input').val();
+    if ( input_value_predefined !== '' && input_value_predefined.replace(/\s/g, '').length ) {
+        $('.clear-search-field').css({'display' : 'block'});
+    }
+
+    var ajaxReq = 'ToCancelPrevReq'; // declare a var for cancel previous request
+    /**
+     * Input field keypress
+     */
+    $('.search_input').on("input", function(e) {
+
+        //defined all varaiables here
+        var search_value = $(this).val(),
+            clear_icon = $(this).siblings( '.clear-search-field' ),
+            spinner = $(this).siblings( '.search-loading-spin.fa-spinner' ),
+            search_output_container = $(this).closest( 'form' ).next(),
+            search_output_container_inner = $(this).closest( 'form' ).next().children( ".search-result-inner" ),
+            closest_parent = $(this).closest( '.search-box' );
+
+            closest_parent.removeClass('stop-search');
+
+        if ( search_value !== '' && search_value.replace(/\s/g, '').length ) {
+
+            /**
+             * Post ajax request
+             */
+            ajaxReq = $.ajax({
+                url : ajax_params.ajaxurl,
+                type : 'post',
+                data : {
+                    'action' : 'data_fetch',
+                    'keyword' : search_value,
+                },
+                beforeSend : function ( xhr ) {
+                    if(ajaxReq != 'ToCancelPrevReq' && ajaxReq.readyState < 4) {
+                        ajaxReq.abort();
+                    }
+                    clear_icon.css('display' , 'none');
+                    spinner.css('display' , 'block');
+                    
+                },
+                success : function(data) {
+                    
+                    if (data) {
+
+                        spinner.css('display' , 'none');
+                        clear_icon.css('display' , 'block');
+                        search_output_container_inner.html(data);
+                        search_output_container.css({ 'display' : 'block' });
+                        search_output_container.addClass('ajax_done');
+                        
+                       
+                    } else {
+                        //Optional
+                        clear_icon.css('display' , 'none');
+                        search_output_container.css({ 'display' : 'none' });                    
+                    }   
+                }
+            });
+        } else {
+
+            closest_parent.addClass('stop-search');
+            clear_icon.css('display' , 'none');
+            search_output_container.css({ 'display' : 'none' });
+            search_output_container_inner.html('');
+        }
+    });
+
+    /**
+     * clear search result status when click clear button
+     */
+    $('.clear-search-field').on('click', function(){
+        $(this).siblings('input').val('');
+        $(this).hide();
+        $(this).closest('form').next().css({ 'display' : 'none' });
+        $(this).closest('form').next().removeClass('ajax_done');
+        $(this).closest('form').next().children( ".search-result-inner" ).html('');
+    });
+
+    /**
+     * Ajax search result box hidden when click outsite of this box
+     */
+    var search_box_form = $(".search-box");
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest(search_box_form).length) {
+            $('.search-result').hide();
+        }
+    });  
+    //Again will be show when click on search input field
+    $('.search-header .search-box form').on('click', function (e) {
+        $('.search-result.ajax_done').show();
+    });  
+
+})(jQuery);

@@ -1,0 +1,10 @@
+jQuery(document).ready(function ($) {
+
+	$('.rul-slick-single-slider.mini-slider').slick({
+	  dots: true,
+	  arrows: false,
+	  infinite: true,
+	  autoplay: true,
+	});	
+	
+});

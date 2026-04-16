@@ -1,0 +1,5 @@
+jQuery(document).ready(function ($) {
+    $('.inner-page-content table').each(function(){
+        $(this).wrap('<div class="inner-page-table"></div>');
+    });
+});

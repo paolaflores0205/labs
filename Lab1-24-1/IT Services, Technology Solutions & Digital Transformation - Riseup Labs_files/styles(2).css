@@ -1,0 +1,86 @@
+
+.client-logo-section h2 span{
+    display: inline;   
+}
+.client-logo-section {
+    padding-bottom: 50px;
+}
+.client-logo-section .client-logos .single-slide {
+    text-align: center;
+}
+
+.client-logo-section .client-logos .single-slide .logo {
+    width: 24%;
+    display: inline-block;
+    overflow: hidden;
+    padding: 0px 3%;
+}
+
+.single-slide:focus {
+    outline: 0;
+}
+
+.client-logo-section .slick-dots {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.client-logo-section .slick-dots li {
+    display: inline-block;
+    position: relative;
+}
+
+.client-logo-section .slick-dots li:before {
+    position: absolute;
+    content: '';
+    width: 10px;
+    height: 10px;
+    left: 0;
+    border-radius: 10px;
+    background: #ddd;
+    cursor: pointer;
+}
+
+.client-logo-section .slick-dots li.slick-active:before {
+    background: #FF3F00
+}
+
+.client-logo-section .slick-dots li button {
+    visibility: hidden;
+}
+.clients-logo-mb {
+    display: none;
+}
+.no-dot.client-logos .slick-dots {
+    display: none !important;
+}
+@media (max-width: 767.98px) {
+    .clients-logo-d {
+        display: none;
+    }
+    .clients-logo-mb {
+        display: block;
+    }
+    .clients-logo-mb .slick-dots {
+        display: none !important;
+    }
+    .client-logo-section .client-logos .single-slide .logo {
+        width: 48%;
+    }
+    .client-logo-section .client-logos .single-slide .logo > img {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 575.98px) { 
+    .client-logo-section h2 {
+        margin-bottom: 20px;
+    }
+}
+/* Temp styles : remove data bank conflict with block option 
+* will be removed when content from block content from block editor
+*/
+.client-logo-section .section-heading h2:nth-child(2){
+    display: none;
+}

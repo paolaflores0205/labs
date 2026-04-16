@@ -1,0 +1,9 @@
+jQuery(document).ready(function ($) {
+	$('.client-logos').slick({
+		arrows: false,
+		dots: true,
+	  	autoplay: true,
+	  	pauseOnHover: false,
+	  	autoplaySpeed: 3000,
+	});
+});

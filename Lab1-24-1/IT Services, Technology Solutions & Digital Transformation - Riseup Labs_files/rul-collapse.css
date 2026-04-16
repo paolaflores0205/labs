@@ -1,0 +1,29 @@
+.faq-items.collapse-block .single-faq .faq-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+.faq-items.collapse-block .collpase-columns h4 {
+    font-size: 18px;
+}
+.collpase-columns .col-sm-12 {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+.faq-items.collapse-block .single-faq {
+    border-radius: 15px;
+    padding: 10px 15px 3px;
+    margin-bottom: 1px;
+}
+.faq-items.collapse-block .single-faq .faq-title:before {
+    background: none;
+    font: 'FontAwesome';
+    content: '\f107';
+    font-family: FontAwesome;
+}
+.faq-items.collapse-block .single-faq .faq-title[aria-expanded="true"]:before {
+    content: '\f106';
+}

@@ -1,0 +1,74 @@
+.contact-header {
+    padding: 80px 0 10px;
+}
+@media (min-width: 1200px) {
+    .contact-header > .container {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+    .content-box>.align-item {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+            -ms-flex-align: center;
+                align-items: center;
+    }
+    .contact-head {
+        padding-left: 60px;
+    }
+}
+.contact-head {
+    padding-top: 30px;
+}
+.contact-header .content-box {
+    background: rgb(255,255,255);
+    background: -o-linear-gradient(333deg, rgba(255,255,255,1) 0%, rgba(250,250,250,1) 44%, rgba(243,243,243,1) 100%);
+    background: linear-gradient(117deg, rgba(255,255,255,1) 0%, rgba(250,250,250,1) 44%, rgba(243,243,243,1) 100%);
+    -webkit-box-shadow: 0 3px 6px rgba(0,0,0,.16);
+            box-shadow: 0 3px 6px rgba(0,0,0,.16);
+    border-radius: 30px;
+}
+.contact-head h1,
+.contact-head span.span-heading {
+    font-size: 70px;
+    display: block;
+}
+.contact-head h1 span,
+.contact-head span span {
+    display: block;
+    color: #E94914;
+}
+.contact-header .rul-breadcrumb ul li a {
+    color: #000;
+}
+.contact-header .rul-breadcrumb ul li a:hover {
+    color: #E94914;
+}
+.contact-header .rul-breadcrumb ul li {
+    color: rgba(0,0,0,.8);
+}
+.contact-head .rul-breadcrumb {
+    overflow: hidden;
+    margin-top: 20px;
+}
+@media (max-width: 1199.98px) {
+    .contact-head h1,
+    .contact-head span.span-heading {
+        font-size: 56px;
+    }
+}
+@media (max-width: 991.98px){
+    .contact-head h1,
+    .contact-head span.span-heading {
+        font-size: 45px;
+    }
+}
+@media (max-width: 575.98px) {
+    .contact-head div p > br {
+        display: none;
+    }
+    .contact-header .lottie-img {
+        height: 200px !important;
+    }
+}

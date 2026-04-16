@@ -1,0 +1,10 @@
+var animation = bodymovin.loadAnimation({
+  container: document.getElementById('lottie'), // Required
+  path: rul_lottie.json_url, // Required
+  renderer: 'svg', // Required
+  loop: true, // Optional
+  autoplay: true, // Optional
+});
+
+
+console.log(rul_lottie.json_url);

@@ -1,0 +1,11 @@
+jQuery(document).ready(function ($) {
+    /**
+     * Type writinng text made display none in inline code
+     * After loading dom, again dom will display block
+     * This is for solve typewritter overlaping issue
+     */
+    $('.animate-typing').css({
+        'display' : 'initial'
+    });
+	
+});

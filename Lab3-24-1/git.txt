@@ -1,0 +1,43 @@
+1. Abre una terminal (puedes usar la que viene dentro de IntelliJ en la parte inferior).
+
+2. Inicializa el repositorio local:
+	git init
+	
+3. Crea un repositorio:
+	git remote add origin https://github.com/tu-usuario/TuCodigoPUCP-LAB1-GTICS.git
+	
+4. Primer guardado (Rama main):
+	git add .
+	git commit -m "Primer commit: Estructura base de Spring Boot"
+	
+	# 1. Forzamos a que tu rama local se llame 'main'
+	git branch -M main
+
+	# 2. Intentamos el push de nuevo
+	git push -u origin main
+	
+5. Crear la rama develop:
+	# Crear la rama develop y saltar a ella
+	git checkout -b develop
+
+	# Subirla a GitHub
+	git push -u origin develop
+	
+6. Para cambiarte a una rama que ya existe (como volver a develop después de terminar el navbar), usa:
+	git checkout nombre-de-la-rama
+	
+7. Si quieres crear una rama nueva y saltar a ella al mismo tiempo::
+	git checkout -b nombre-de-la-nueva-rama
+	
+8. Para saber dónde estás, simplemente escribe:
+	git branch
+	
+	git branch -a (ver todas las ramas)
+	
+9. Integración de Cambios (Merge)
+Cuando terminas un ejercicio en una rama (como feature/logo) y quieres pasarlo a la rama principal de trabajo (develop).
+
+Primero, cámbiate a la rama que recibirá los cambios: git checkout develop.
+
+Luego, ejecuta el merge: git merge <rama_con_el_codigo> (ej. git merge feature/logo).
+	

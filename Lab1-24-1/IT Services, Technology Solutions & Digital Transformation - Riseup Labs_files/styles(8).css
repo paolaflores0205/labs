@@ -1,0 +1,101 @@
+.featured-on-section {
+    text-align: center;
+    overflow: hidden;
+    padding: 0 0 61px;
+}
+.fw-container .featured-on-section {
+    padding:0;
+}
+a:focus {
+    outline: none;
+}
+.featured-on-section .section-heading h3 {
+    font-weight: 400;
+}
+.featured-on-section .section-heading h3.span {
+    color: #e94914;
+}
+.featured-on-section .section-heading p {
+    width: 71%;
+    margin: 17px auto 41px;
+}
+.featured-on-section .featured-items {
+    padding-top: 50px;
+}
+.featured-on-section .slick-dots {
+    padding-top: 50px;
+}
+.featured-on-section .featured-items .item img {
+    margin: 0 auto;
+}
+
+.featured-on-section .featured-items .item  {
+    outline: 0;
+}
+
+.featured-on-section .featured-items .item:focus {
+    outline: 0;
+}
+
+.slick-dots {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.slick-dots li {
+    display: inline-block;
+    position: relative;
+}
+
+.slick-dots li:before {
+    position: absolute;
+    content: '';
+    width: 10px;
+    height: 10px;
+    left: 0;
+    border-radius: 10px;
+    background: #ddd;
+    cursor: pointer;
+}
+
+.slick-dots li.slick-active:before {
+    background: #FF3F00
+}
+
+.slick-dots li button {
+    visibility: hidden;
+}
+
+@media (max-width: 1199.98px) {
+    .featured-on-section .section-heading p {
+        width: inherit;
+        margin: 17px auto 41px;
+    }
+}
+@media (max-width: 575.98px) {
+    .feature-thumb,
+    .featured-items {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .featured-on-section .slick-dots {
+        display: none !important;
+    }
+    .featured-on-section .featured-items {
+        padding-top: 15px;
+    }
+    .featured-on-section {
+        padding: 0 0 75px;
+    }
+    .featured-on-section .section-heading p {
+        margin: 12px auto 15px;
+    }
+}
+/* Temp styles : remove data bank conflict with block option 
+* will be removed when content from block content from block editor
+*/
+#riseuplabs-get-featured-on .inner-page-content,
+#riseup-labs-get-featured .fw-container > .inner-page-content {
+    display: none;
+}

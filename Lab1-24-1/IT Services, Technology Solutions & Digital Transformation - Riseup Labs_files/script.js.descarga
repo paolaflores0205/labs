@@ -1,0 +1,207 @@
+jQuery(document).ready(function ($) {
+    // Show popup when button is clicked
+    $('.el-rul-newsletter-btn').on('click', function () {
+        $(this).siblings('.el-rul-newsletter-modal').fadeIn();
+    });
+
+    // Close popup when close button is clicked
+    $('.el-rul-close-btn').on('click', function () {
+        $(this).closest('.el-rul-newsletter-modal').fadeOut();
+        hideSuccessMessage();
+    });
+
+    // Close popup when clicking outside the modal content
+    $(document).on('click', function (e) {
+        if ($(e.target).closest('.el-rul-newsletter-content').length === 0 && 
+            $(e.target).closest('.el-rul-newsletter-btn').length === 0) {
+            $('.el-rul-newsletter-modal').fadeOut();
+            hideSuccessMessage();
+        }
+    });
+
+    // Handle form submission
+    $('.el-rul-newsletter-form').on('submit', function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var submitBtn = form.find('#el-rul-submit-btn');
+        var loader = form.find('.el-rul-loader');
+        var emailInput = form.find('.el-rul-email');
+        var successMessage = form.find('.el-rul-newsletter-success');
+
+        var email = emailInput.val().trim();
+        var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+        if (email === '') {
+            showErrorMessage('Please enter your email.', successMessage);
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            showErrorMessage('Please enter a valid email.', successMessage);
+            return;
+        }
+
+        var apiToken = rulNewsletterData.api_token;
+        var groupId = rulNewsletterData.group_id;
+
+        if (!apiToken || !groupId) {
+            showErrorMessage('Subscription settings are not configured correctly.', successMessage);
+            return;
+        }
+
+        hideSuccessMessage(successMessage); // Hide previous success message
+
+        // Show the loading state
+        submitBtn.addClass('loading');
+        loader.show();
+
+        $.ajax({
+            url: 'https://connect.mailerlite.com/api/subscribers',
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + apiToken
+            },
+            data: JSON.stringify({
+                email: email,
+                groups: [groupId],
+                status: 'active'
+            }),
+            success: function (response) {
+                // Show success message by changing opacity & visibility
+                successMessage.css({
+                    'opacity': '1',
+                    'visibility': 'visible',
+                    'color': '' // Reset to default color
+                });
+                successMessage.find('.el-rul-success-message').text('Thanks for signing up!');
+                emailInput.val(''); // Clear input field
+            },
+            error: function (xhr, status, error) {
+                var errorMessage = 'Failed! Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                showErrorMessage(errorMessage, successMessage);
+                emailInput.val('');
+            },
+            complete: function () {
+                // Hide the loading state after request is completed
+                submitBtn.removeClass('loading');
+                loader.hide();
+            }
+        });
+    });
+
+    // Hide success message
+    function hideSuccessMessage(element) {
+        element = element || $('.el-rul-newsletter-success');
+        element.css({
+            'opacity': '0',
+            'visibility': 'hidden'
+        });
+    }
+
+    function showErrorMessage(message, element) {
+        element = element || $('.el-rul-newsletter-success');
+        element.find('.el-rul-success-message').text(message);
+        element.css({
+            'opacity': '1',
+            'visibility': 'visible',
+            'color': '#ff6b6b' // Light red color for errors
+        });
+    }
+});
+
+// *********************************INLINE******************************************** //
+
+
+jQuery(document).ready(function ($) {
+    // Handle form submission
+    $('.inline-newsletter-el-form-wrapper').on('submit', function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var emailField = form.find('.inline-rul-el-email');
+        var submitBtn = form.find('#inline-rul-el-submit-btn');
+        var loader = form.find('.inline-rul-el-loader');
+        var messageContainer = form.find('.rul-inline-newsletter-el-success'); // Fixed selector
+        var messageText = form.find('.rul-inline-el-success-message'); // Fixed selector
+        var email = emailField.val().trim();
+
+        var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+        if (email === '') {
+            showErrorMessage(form, 'Please enter your email.');
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            showErrorMessage(form, 'Please enter a valid email.');
+            return;
+        }
+
+        // Fetch API Token and Group ID from localized data
+        var apiToken = rulNewsletterData.api_token;
+        var groupId = rulNewsletterData.group_id;
+
+        if (!apiToken || !groupId) {
+            showErrorMessage(form, 'Subscription settings are not configured correctly.');
+            return;
+        }
+
+        // Show the loading state
+        submitBtn.addClass('elinlineloading');
+        loader.show();
+
+        $.ajax({
+            url: 'https://connect.mailerlite.com/api/subscribers',
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + apiToken
+            },
+            data: JSON.stringify({
+                email: email,
+                groups: [groupId],
+                status: 'active'
+            }),
+            success: function (response) {
+                messageText.text('Thanks for signing up!');
+                messageContainer.css({
+                    'opacity': '1',
+                    'visibility': 'visible',
+                    'color': '' // Reset to default color
+                });
+                emailField.val(''); // Clear input field
+            },
+            error: function (xhr, status, error) {
+                var errorMessage = 'Failed! Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                showErrorMessage(form, errorMessage);
+            },
+            complete: function () {
+                submitBtn.removeClass('elinlineloading');
+                loader.hide();
+            }
+        });
+    });
+
+    function showErrorMessage(form, message) {
+        var messageContainer = form.find('.rul-inline-newsletter-el-success');
+        var messageText = form.find('.rul-inline-el-success-message');
+        
+        messageText.text(message);
+        messageContainer.css({
+            'opacity': '1',
+            'visibility': 'visible',
+            'color': '#ff6b6b' // Light red color for errors
+        });
+    }
+});
+
+// ********************************************************************** //
+

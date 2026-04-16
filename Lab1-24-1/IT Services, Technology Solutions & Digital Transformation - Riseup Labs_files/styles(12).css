@@ -1,0 +1,125 @@
+.tech-used-section {
+    padding: 75px 0 50px;
+    text-align: center;
+}
+.tech-used-section .section-heading>.h3 {
+    margin-bottom: 90px;
+    display: block;
+}
+.tech-used-section .section-heading.with-desc>h2, .tech-used-section .section-heading.with-desc>.h2 {
+    padding-top: 0;
+}
+
+.fw-container-fluid .tech-used-section .section-heading>h2 {
+    padding-top: 0;
+}
+
+.tech-list-wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    border-bottom: .2px solid #000;
+}
+.tech-list {
+    margin: 0 auto;
+    display: table;
+    text-align: center;
+}
+.tech-list li {
+    margin: 0 11px;
+    display: inline;
+}
+.tech-list li a {
+    font-size: 26px;
+    font-weight: 600;
+    color: #000;
+    padding: 11px 25px;
+    display: inline-block !important;
+}
+.tech-list li a.active {
+    position: relative;
+}
+
+.tech-list li a.active:after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 1px;
+    background-color: #E94914;
+    bottom: -1px;
+    left: 0;
+}
+
+.technologies .single-row {
+    overflow: hidden;
+}
+.technologies .single-row .single-item {
+    width: 175px;
+    height: 175px;
+    text-align: center;
+    margin: 30px 5px;
+    -webkit-transition: .25s;
+    -o-transition: .25s;
+    transition: .25s;
+    padding: 28px 7px;
+    position: relative;
+    display: inline-block;
+}
+.technologies .single-row .single-item:hover {
+    background-color: #fff;
+}
+.technologies .single-row .single-item img {
+    max-width: 130px;
+    max-height: 100px;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+}
+.technologies .single-row .single-item:hover img {
+    -webkit-transform: scale(1.08);
+        -ms-transform: scale(1.08);
+            transform: scale(1.08);
+}
+.technologies .single-row .single-item span {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 111px;
+    padding: 0 7px;
+    font-size: 22px;
+    font-weight: 600;
+}
+@media (min-width: 1200px) {
+    .container > .container {
+        max-width: 1170px;
+    }
+}
+@media (max-width: 767.98px) {
+    .tech-used-section .section-heading>.h3 {
+        margin-bottom: 20px;
+    }
+    .tech-list li a {
+        font-size: 16px;
+        padding: 7px 10px;
+    }
+    .tech-used-section {
+        padding: 75px 0;
+    }
+}
+@media (max-width: 575.98px) {
+    .tech-list li a {
+        padding: 7px 5px;
+    }
+    .technologies .single-row .single-item {
+        margin: 10px 5px;
+        padding: 2px 7px;
+    }
+    .tech-used-section .technologies {
+        padding: 0 15px;
+        overflow: hidden;
+    }
+    .technologies .single-row .single-item {
+        width: 158px;
+    }
+}

@@ -1,0 +1,12 @@
+.type-writing-wrapper.center h1,
+.type-writing-wrapper.center h2,
+.type-writing-wrapper.center h3,
+.type-writing-wrapper.center .h3,
+.type-writing-wrapper.center h4,
+.type-writing-wrapper.center h5,
+.type-writing-wrapper.center h6 {
+    text-align: center;
+}
+.typewriter-title {
+    min-height: 78px;
+}

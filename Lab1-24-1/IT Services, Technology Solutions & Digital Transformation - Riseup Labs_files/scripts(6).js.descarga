@@ -1,0 +1,20 @@
+jQuery(document).ready(function ($) {
+
+	$('a[data-rel^=lightcase]').lightcase();
+
+	$(".video-slider").flipster({
+		itemContainer: 	'ul', // Container for the flippin' items.
+		itemSelector: 	'li', // Selector for children of itemContainer to flip
+		style:			'carousel', // Switch between 'coverflow' or 'carousel' display styles
+		loop: true,
+		autoplay: false,
+		scrollwheel: false,
+		touch: true,
+		buttons: true,
+
+
+	});
+
+	/*$("#lightcase-case").append('<a href="#" id="custom-close-icon" class="lightcase-icon-close show" style="opacity: 1;"><span>Close</span></a>');*/
+	$("#lightcase-case").append('<h1>Hellow sohag</h1>');
+});
